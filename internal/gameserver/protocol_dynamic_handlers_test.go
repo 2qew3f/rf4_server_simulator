@@ -80,6 +80,9 @@ func TestDynamicProtocolHandlersShapeAndEcho(t *testing.T) {
 	}
 
 	t.Run("1/10 sonar echoes water", func(t *testing.T) {
+		if err := srv.DB.TunableSet(context.Background(), "sonar_echo", "0", "test"); err != nil {
+			t.Fatal(err)
+		}
 		tree := rigRequestTree(t, proto.StrVal("loc12_01"))
 		body, ok := hDynamicSonar(dynamicTestCtx(srv, tree))
 		if !ok {

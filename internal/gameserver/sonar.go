@@ -795,8 +795,8 @@ func sonarZoneForPoint(levelKey string, x, z float64) (int, bool) {
 }
 
 func (s *Server) sonarResponse(ctx context.Context, systemID string, c fishRollContext) (*proto.Value, error) {
-	// 默认只回 15003 空网格；需要回波时用运行参数 sonar_echo=1 打开。
-	if s.tunableF("sonar_echo", 0) < 1 {
+	// 默认启用声呐回波 15003 空网格；需要回波时用运行参数 sonar_echo=0 打开。
+	if s.tunableF("sonar_echo", 1) < 1 {
 		return makeEmptySonarResponse(systemID)
 	}
 	profile := s.sonarProfileFor(ctx, systemID)
